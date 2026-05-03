@@ -1,0 +1,19 @@
+# RedMarauder — Python Dependencies
+# github.com/NuRichter/RedMarauder
+
+# Core
+pyserial>=3.5          # ESP32 serial communication
+PyYAML>=6.0            # Config file parsing
+requests>=2.28.0       # HTTP requests (Burp CA fetch, proxy test)
+urllib3>=1.26.0
+
+# Nmap
+python-nmap>=0.7.1     # Nmap Python wrapper (fallback/programmatic)
+
+# Utilities
+colorama>=0.4.6        # Cross-platform ANSI colors (safety net)
+rich>=13.0             # Optional: rich terminal output
+
+# Optional (uncomment if using advanced features)
+# scapy>=2.5.0         # Advanced packet crafting
+# pyshark>=0.6         # Python tshark wrapper

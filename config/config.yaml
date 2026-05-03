@@ -1,0 +1,46 @@
+# ══════════════════════════════════════════════════════
+#  RedMarauder Configuration
+#  github.com/NuRichter/RedMarauder
+# ══════════════════════════════════════════════════════
+
+# ── ESP32 Marauder Device ─────────────────────────────
+marauder:
+  port: ""              # Leave empty for auto-detect (e.g. /dev/ttyUSB0)
+  baud: 115200          # Default baud rate for ESP32Marauder
+  timeout: 2            # Serial read timeout in seconds
+  log_output: true      # Save all Marauder output to logs/
+
+# ── Nmap ─────────────────────────────────────────────
+nmap:
+  output_dir: "logs/nmap"
+  default_flags: "-T4 --open"
+  # Extra scripts to include in vuln scans:
+  vuln_scripts: "vuln,auth,default"
+
+# ── Wireshark / tshark ────────────────────────────────
+wireshark:
+  output_dir: "captures"
+  default_interface: "wlan0"   # Change to your interface
+  default_duration: 30         # Default capture duration (seconds)
+  # Common display filters:
+  # filters:
+  #   - http
+  #   - dns
+  #   - tcp.port == 80
+  #   - "ip.addr == 192.168.1.1"
+
+# ── BurpSuite ─────────────────────────────────────────
+burpsuite:
+  host: "127.0.0.1"
+  port: 8080
+  # Path to BurpSuite JAR or binary. Leave empty for auto-detect.
+  jar_path: ""
+  # Examples:
+  # jar_path: "/opt/BurpSuitePro/BurpSuitePro"
+  # jar_path: "/home/user/burpsuite_community_linux_v2024.jar"
+  ca_cert_path: "logs/burpsuite/burp_ca.der"
+
+# ── Logging ───────────────────────────────────────────
+logging:
+  base_dir: "logs"
+  max_log_files: 50       # Rotate logs after N files per module
